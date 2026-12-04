@@ -134,6 +134,29 @@ a {
   </tr>
 </table>
 
+# Collaborators
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<div id="collab-map" style="width:100%; height:420px; border:1px solid #787878; border-radius:5px;"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// To add a collaborator: append a line to this list.
+var collaborators = [
+  {name: "Vincent Mallet", place: "Paris, France", lat: 48.8566, lng: 2.3522},
+  {name: "Jérôme Waldispühl", place: "Montréal, Canada", lat: 45.5017, lng: -73.5673},
+  {name: "Juan G. C. Carvajal Patiño", place: "Colombia", lat: 4.7110, lng: -74.0721},
+  {name: "Allen Wang", place: "Yale University, New Haven, USA", lat: 41.3083, lng: -72.9279}
+];
+var map = L.map('collab-map', {worldCopyJump: true, scrollWheelZoom: false}).setView([30, -20], 2);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+  maxZoom: 8, minZoom: 1
+}).addTo(map);
+collaborators.forEach(function (c) {
+  L.marker([c.lat, c.lng]).addTo(map).bindPopup("<b>" + c.name + "</b><br>" + c.place);
+});
+</script>
+
 # Open Positions
 
 Hiring at all levels. Please contact me with your CV and project ideas: carlos.oliver@vanderbilt.edu
