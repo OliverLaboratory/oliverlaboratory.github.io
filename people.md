@@ -136,9 +136,21 @@ a {
 
 # Collaborators
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<div id="collab-map" style="width:100%; height:420px; border:1px solid #787878; border-radius:5px;"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+#collab-map { position: relative; width: 100%; border: 1px solid #787878; border-radius: 5px; overflow: hidden; line-height: 0; }
+#collab-map img { width: 100%; height: auto; display: block; margin: 0; border: 0; }
+#collab-map svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#collab-map circle { fill: #c0392b; stroke: #fff; stroke-width: 1.5; cursor: pointer; }
+#collab-map circle:hover, #collab-map circle.active { fill: #7b1d13; }
+#collab-tip { position: absolute; display: none; transform: translate(-50%, -100%); margin-top: -10px; padding: 5px 9px; background: #333; color: #fff; font-size: 10pt; line-height: 1.3; border-radius: 4px; white-space: nowrap; pointer-events: none; }
+#collab-list { font-size: 11pt; margin-top: 10px; }
+</style>
+<div id="collab-map">
+  <img src="/assets/world_map.svg" alt="World map of collaborators">
+  <svg viewBox="0 0 1000 394.4" preserveAspectRatio="none"></svg>
+  <div id="collab-tip"></div>
+</div>
+<ul id="collab-list"></ul>
 <script>
 // To add a collaborator: append a line to this list.
 var collaborators = [
@@ -147,14 +159,39 @@ var collaborators = [
   {name: "Juan G. C. Carvajal Patiño", place: "Colombia", lat: 4.7110, lng: -74.0721},
   {name: "Allen Wang", place: "Yale University, New Haven, USA", lat: 41.3083, lng: -72.9279}
 ];
-var map = L.map('collab-map', {worldCopyJump: true, scrollWheelZoom: false}).setView([30, -20], 2);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-  maxZoom: 8, minZoom: 1
-}).addTo(map);
-collaborators.forEach(function (c) {
-  L.marker([c.lat, c.lng]).addTo(map).bindPopup("<b>" + c.name + "</b><br>" + c.place);
-});
+(function () {
+  // assets/world_map.svg is an equirectangular map: 1000 units wide, latitudes 84 to -58.
+  var box = document.getElementById('collab-map');
+  var svg = box.querySelector('svg');
+  var tip = document.getElementById('collab-tip');
+  var list = document.getElementById('collab-list');
+  var active = null;
+  function hide() { tip.style.display = 'none'; if (active) active.classList.remove('active'); active = null; }
+  collaborators.forEach(function (c) {
+    var x = (c.lng + 180) / 360 * 1000, y = (84 - c.lat) / 360 * 1000;
+    var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('r', 6);
+    function show() {
+      hide();
+      tip.innerHTML = '<b></b><br>';
+      tip.firstChild.textContent = c.name;
+      tip.appendChild(document.createTextNode(c.place));
+      tip.style.left = (x / 10) + '%'; tip.style.top = (y / 394.4 * 100) + '%';
+      tip.style.display = 'block';
+      dot.classList.add('active'); active = dot;
+    }
+    dot.addEventListener('mouseenter', show);
+    dot.addEventListener('mouseleave', hide);
+    dot.addEventListener('click', function (e) { e.stopPropagation(); show(); });
+    svg.appendChild(dot);
+    var li = document.createElement('li');
+    li.textContent = c.name + ' — ' + c.place;
+    li.addEventListener('mouseenter', show);
+    li.addEventListener('mouseleave', hide);
+    list.appendChild(li);
+  });
+  document.addEventListener('click', hide);
+})();
 </script>
 
 # Open Positions

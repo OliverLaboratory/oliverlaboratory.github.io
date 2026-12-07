@@ -226,7 +226,7 @@ This is a list of papers published since starting the lab in January 2025. For a
 <h3>Preprints</h3>
 <table class="publications-table">
   <tr data-topics="rna-sf">
-    <td></td>
+    <td><img src="/assets/knitnet.png" class="pub-img" alt="KnitNet"></td>
     <td><b>KnitNet: Learning to Search at Inference Time for Exact RNA Inverse Design</b><br>
     Antonia Panescu, Xin Wang, Haoran Xu, Qingyu Chen, Carlos Oliver, Rex Ying<br>
     <i>arXiv, 2026</i> (<a href="https://arxiv.org/abs/2611.33812">preprint</a>)
