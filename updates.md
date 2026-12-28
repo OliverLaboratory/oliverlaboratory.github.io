@@ -9,6 +9,7 @@ nav: false
 
 
 <ul>
+<li> 26.12.28 - KnitNet accepted at ICLR 2027! <a href="https://arxiv.org/abs/2611.33812">[arXiv]</a> <a href="/publications">[publications]</a> </li> 
 <li> 26.12.07 - New preprint: KnitNet: Learning to Search at Inference Time for Exact RNA Inverse Design <a href="https://arxiv.org/abs/2611.33812">[arXiv]</a> </li> 
 <li> 26.09.28 - 3/3 papers accepted at NeurIPS 2026: ENSEMBITS, BioBlobs, and UNICORNE! <a href="/publications">[publications]</a> </li> 
 <li> 26.09.23 - Welcome to Jason Wang, MD-PhD student (MSTP), who joins the lab to work on deep learning for protein structure and dynamics. <a href="/members">[people]</a> </li> 
