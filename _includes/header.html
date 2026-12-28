@@ -14,9 +14,10 @@
       <!--</a>-->
 
       <div class="trigger">
-        {% for my_page in site.pages %}
-          {% if my_page.title and my_page.nav %}
-          | <a class="page-link" href="{{ my_page.url | prepend: site.baseurl }}">{{ my_page.title }}</a> |
+        {% assign nav_pages = site.pages | where: "nav", true | sort: "order" %}
+        {% for my_page in nav_pages %}
+          {% if my_page.title %}
+          <a class="page-link" href="{{ my_page.url | prepend: site.baseurl }}">{{ my_page.title }}</a>{% unless forloop.last %}<span class="nav-sep">|</span>{% endunless %}
           {% endif %}
         {% endfor %}
       </div>
