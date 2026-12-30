@@ -181,6 +181,16 @@ This is a list of papers published since starting the lab in January 2025. For a
 <h3>Reviews</h3>
 <table class="publications-table">
   <tr data-topics="rna-sf drug">
+    <td><img src="/assets/cosb_rna_2027.png" class="pub-img" alt="From structure to ligand interaction"></td>
+    <td><b>From structure to ligand interaction: Established routes and neglected paths in deep learning for RNA</b><br>
+    Vincent Mallet, Zhichao Miao, Carlos Oliver, Yann Ponty, Jérôme Waldispühl<br>
+    <i>Current Opinion in Structural Biology, 103:103466, 2027</i> (<a href="https://doi.org/10.1016/j.sbi.2026.103466">article</a>) <button class="cite-btn" data-bib="mallet2027structure" type="button">cite</button>
+    <div class="topic-pills">
+      <span class="topic-pill" data-topic="rna-sf">RNA Structure-Function</span>
+      <span class="topic-pill" data-topic="drug">Drug Discovery</span>
+    </div></td>
+  </tr>
+  <tr data-topics="rna-sf drug">
     <td><img src="/assets/rna_drug_design_fig1a.png" class="pub-img" alt="RNA drug design"></td>
     <td><b>Machine learning for RNA-targeting drug design</b><br>
     Wissam Karroucha, Carlos Oliver, Veronique Stoven, Vincent Mallet<br>
@@ -331,6 +341,19 @@ This is a list of papers published since starting the lab in January 2025. For a
       '  year={2025},',
       '  doi={10.1038/s43588-025-00853-2},',
       '  url={https://www.nature.com/articles/s43588-025-00853-2}',
+      '}'
+    ].join('\n'),
+    mallet2027structure: [
+      '@article{mallet2027structure,',
+      '  title={From structure to ligand interaction: Established routes and neglected paths in deep learning for {RNA}},',
+      '  author={Mallet, Vincent and Miao, Zhichao and Oliver, Carlos and Ponty, Yann and Waldisp{\\"u}hl, J{\\\'e}r{\\^o}me},',
+      '  journal={Current Opinion in Structural Biology},',
+      '  volume={103},',
+      '  pages={103466},',
+      '  year={2027},',
+      '  publisher={Elsevier},',
+      '  doi={10.1016/j.sbi.2026.103466},',
+      '  url={https://doi.org/10.1016/j.sbi.2026.103466}',
       '}'
     ].join('\n'),
     karroucha2026machine: [
